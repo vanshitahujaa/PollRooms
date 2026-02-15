@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poll — Poll Rooms</title>
+    <meta name="description" content="Vote on this poll and see results in real-time.">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">poll<span>rooms</span></a>
+            <div class="nav-right" id="navRight"></div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading poll…</p>
+        </div>
+
+        <div id="pollContent" style="display:none;">
+            <div class="page-header" style="padding-bottom:16px;">
+                <div class="poll-meta-row" style="justify-content:center;margin-bottom:8px;">
+                    <span id="statusBadge"></span>
+                    <span id="visBadge"></span>
+                    <span id="timerDisplay" class="timer-display"></span>
+                </div>
+                <h1 class="poll-question" id="pollQuestion" style="padding:0;margin-bottom:0;"></h1>
+            </div>
+
+            <div class="card fade-in">
+                <div id="ownerControls" class="owner-controls" style="display:none;">
+                    <button class="btn-end-poll" id="endPollBtn" onclick="endPoll()">⏹ End poll</button>
+                </div>
+
+                <div id="decisionBanner" class="decision-banner" style="display:none;">
+                    <div class="decision-emoji">🏆</div>
+                    <div class="decision-text">Winner</div>
+                    <div class="decision-winner" id="winnerText"></div>
+                    <div class="decision-votes" id="winnerVotes"></div>
+                </div>
+
+                <div id="loginPrompt" class="login-prompt" style="display:none;">
+                    <p>Sign in to cast your vote</p>
+                    <a href="/auth" class="btn-login" id="loginBtn">Log in</a>
+                </div>
+
+                <div id="voteSection" class="vote-options" style="display:none;"></div>
+
+                <div id="alreadyVoted" class="already-voted" style="display:none;">
+                    ✓ You've already voted
+                </div>
+
+                <div id="resultsSection" class="results-list" style="display:none;"></div>
+
+                <div id="totalVotes" class="total-votes" style="display:none;"></div>
+
+                <div class="share-section">
+                    <label class="form-label">Share this poll</label>
+                    <div class="share-row">
+                        <input type="text" class="share-input" id="shareInput" readonly>
+                        <button class="btn-copy" onclick="copyLink()">Copy link</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="footer">
+        <p>pollrooms — real-time polls</p>
+    </div>
+
+    <script src="/js/helpers.js"></script>
+    <script src="/js/poll.js"></script>
+</body>
+
+</html>

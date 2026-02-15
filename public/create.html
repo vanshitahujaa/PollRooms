@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Poll — Poll Rooms</title>
+    <meta name="description" content="Create a real-time poll with optional timer.">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">poll<span>rooms</span></a>
+            <div class="nav-right" id="navRight"></div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Create a poll</h1>
+            <p>Ask a question, set a timer, and share the link.</p>
+        </div>
+
+        <div class="card fade-in">
+            <form id="createForm">
+                <div class="form-group">
+                    <label class="form-label" for="questionInput">Your question</label>
+                    <input type="text" id="questionInput" class="form-input"
+                        placeholder="What should we have for lunch?" maxlength="300" autocomplete="off" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Options</label>
+                    <div class="options-list" id="optionsList">
+                        <div class="option-row">
+                            <input type="text" class="form-input option-input" placeholder="Option 1" maxlength="150">
+                            <button type="button" class="remove-btn" onclick="removeOption(this)"
+                                title="Remove">×</button>
+                        </div>
+                        <div class="option-row">
+                            <input type="text" class="form-input option-input" placeholder="Option 2" maxlength="150">
+                            <button type="button" class="remove-btn" onclick="removeOption(this)"
+                                title="Remove">×</button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-option-btn" id="addOptBtn" onclick="addOption()">+ Add
+                        option</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Visibility</label>
+                    <div class="visibility-toggle">
+                        <button type="button" class="vis-btn active" data-vis="public"
+                            onclick="setVisibility('public')">
+                            <span class="vis-icon">🌍</span> Open community
+                        </button>
+                        <button type="button" class="vis-btn" data-vis="private" onclick="setVisibility('private')">
+                            <span class="vis-icon">🔒</span> Private link
+                        </button>
+                    </div>
+                    <p class="vis-hint" id="visHint">Anyone logged in can find and vote on this poll.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Duration</label>
+                    <div class="duration-grid">
+                        <button type="button" class="dur-btn active" data-dur="0" onclick="setDuration(0)">No
+                            limit</button>
+                        <button type="button" class="dur-btn" data-dur="15" onclick="setDuration(15)">15 min</button>
+                        <button type="button" class="dur-btn" data-dur="60" onclick="setDuration(60)">1 hour</button>
+                        <button type="button" class="dur-btn" data-dur="1440" onclick="setDuration(1440)">24
+                            hours</button>
+                        <button type="button" class="dur-btn" data-dur="10080" onclick="setDuration(10080)">7
+                            days</button>
+                        <button type="button" class="dur-btn" data-dur="43200" onclick="setDuration(43200)">30
+                            days</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">Create poll</button>
+            </form>
+        </div>
+    </main>
+
+    <div class="footer">
+        <p>pollrooms — real-time polls</p>
+    </div>
+
+    <div class="error-toast" id="errorToast"></div>
+
+    <script src="/js/helpers.js"></script>
+    <script src="/js/create.js"></script>
+</body>
+
+</html>

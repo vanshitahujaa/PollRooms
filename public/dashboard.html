@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Polls — Poll Rooms</title>
+    <meta name="description" content="View and manage all your polls.">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">poll<span>rooms</span></a>
+            <div class="nav-right" id="navRight"></div>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width:720px;">
+        <div class="page-header">
+            <h1>My polls</h1>
+            <p>Manage your polls and track votes.</p>
+        </div>
+
+        <div id="statsRow" class="stats-row fade-in" style="display:none;">
+            <div class="stat-card">
+                <div class="stat-value" id="statPolls">0</div>
+                <div class="stat-label">Polls</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statVotes">0</div>
+                <div class="stat-label">Total Votes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statActive">0</div>
+                <div class="stat-label">Active</div>
+            </div>
+        </div>
+
+        <div id="filterRow" class="filter-row" style="display:none;">
+            <button class="filter-btn active" data-filter="all" onclick="filterPolls('all')">All</button>
+            <button class="filter-btn" data-filter="active" onclick="filterPolls('active')">Active</button>
+            <button class="filter-btn" data-filter="ended" onclick="filterPolls('ended')">Ended</button>
+            <button class="filter-btn" data-filter="private" onclick="filterPolls('private')">Private</button>
+        </div>
+
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading your polls…</p>
+        </div>
+
+        <div id="emptyState" class="loading-state" style="display:none;">
+            <div class="empty-icon">📋</div>
+            <p>You haven't created any polls yet.</p>
+            <a href="/create" class="btn-create-inline">Create your first poll →</a>
+        </div>
+
+        <div id="pollsGrid" class="polls-grid" style="display:none;"></div>
+    </main>
+
+    <div class="footer">
+        <p>pollrooms — real-time polls</p>
+    </div>
+
+    <script src="/js/helpers.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>

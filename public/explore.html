@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Polls — Poll Rooms</title>
+    <meta name="description" content="Browse and vote on community polls in real-time.">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">poll<span>rooms</span></a>
+            <div class="nav-right">
+                <a href="/explore" class="nav-link">Explore</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width: 720px;">
+        <div class="page-header">
+            <h1>Community polls</h1>
+            <p>Browse open polls created by the community. Log in to vote.</p>
+        </div>
+
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading polls...</p>
+        </div>
+
+        <div id="emptyState" class="loading-state" style="display:none;">
+            <p>No polls yet. <a href="/" class="nav-link">Create the first one →</a></p>
+        </div>
+
+        <div id="pollsGrid" class="polls-grid fade-in" style="display:none;"></div>
+    </main>
+
+    <div class="footer">
+        <p>pollrooms — real-time polls</p>
+    </div>
+
+    <script src="/js/helpers.js"></script>
+    <script>
+        renderNav();
+
+        async function loadPolls() {
+            try {
+                var resp = await fetch('/api/polls/public');
+                var polls = await resp.json();
+
+                document.getElementById('loadingState').style.display = 'none';
+
+                if (!polls.length) {
+                    document.getElementById('emptyState').style.display = '';
+                    return;
+                }
+
+                var grid = document.getElementById('pollsGrid');
+                grid.style.display = '';
+
+                for (var i = 0; i < polls.length; i++) {
+                    var p = polls[i];
+                    var card = document.createElement('a');
+                    card.href = '/poll/' + p.id;
+                    card.className = 'poll-card';
+
+                    var votes = parseInt(p.total_votes) || 0;
+                    var opts = parseInt(p.option_count) || 0;
+
+                    card.innerHTML = '<h3 class="poll-card-question">' + escapeHtml(p.question) + '</h3>'
+                        + '<div class="poll-card-meta">'
+                        + '<span>' + votes + ' vote' + (votes !== 1 ? 's' : '') + '</span>'
+                        + '<span>·</span>'
+                        + '<span>' + opts + ' option' + (opts !== 1 ? 's' : '') + '</span>'
+                        + '</div>';
+
+                    grid.appendChild(card);
+                }
+            } catch (err) {
+                document.getElementById('loadingState').innerHTML = '<p>Failed to load polls.</p>';
+            }
+        }
+
+        loadPolls();
+    </script>
+</body>
+
+</html>
